@@ -1,5 +1,9 @@
 # @webship.co/workspace-mysql
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-mysql) · [GitHub](https://github.com/webship/workspace-mysql) · [Issues](https://github.com/webship/workspace-mysql/issues) · [Releases](https://github.com/webship/workspace-mysql/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/mysql) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 MySQL for the [Webship Workspace](https://github.com/webship/workspace), the container-based development workspace
 (DDEV by default): the **DATABASE** menu on every project row whose database is MySQL, and its tool,
 `cmd-tools-mysql.sh`, on DDEV and on a compose file of the project's own. An engine of
@@ -9,14 +13,16 @@ A project's database is MySQL when its DDEV config says so (`ddev config --datab
 when a compose file it carries runs MySQL (`mysql`, `mysql/mysql-server`, Percona Server). Percona Server is MySQL
 here.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
-bash core/scripts/plugins.sh --require github:webship/workspace-mysql
+bash core/scripts/plugins.sh --require @webship.co/workspace-mysql
 bash core/scripts/plugins.sh --activate mysql --with-needs
 bash core/scripts/plugins.sh --install mysql
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require mysql --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The install places `cmd-tools-mysql.sh` into every sites folder (dev, test, demos, sandboxes, projects, …), its
 bash functions and arguments under `core/scripts/plugins/mysql/`, its settings file, its AI items and its webship-js
